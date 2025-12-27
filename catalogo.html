@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo | Apple TV+</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/catalogo.css">
+</head>
+<body>
+    <!-- Header -->
+    <div id="header-container"></div>
+
+    <!-- Catálogo Hero -->
+    <section class="catalogo-hero">
+        <div class="catalogo-hero-content">
+            <h1>Catálogo Apple TV+</h1>
+            <p>Descubra séries, filmes e documentários exclusivos</p>
+        </div>
+    </section>
+
+    <!-- Filtros -->
+    <section class="catalogo-filtros">
+        <div class="filtros-container">
+            <div class="filtro-categoria">
+                <h3>Categorias</h3>
+                <div class="categorias-list">
+                    <button class="categoria-btn active" data-categoria="todos">Todos</button>
+                    <button class="categoria-btn" data-categoria="series">Séries</button>
+                    <button class="categoria-btn" data-categoria="filmes">Filmes</button>
+                    <button class="categoria-btn" data-categoria="documentarios">Documentários</button>
+                    <button class="categoria-btn" data-categoria="musica">Música</button>
+                    <button class="categoria-btn" data-categoria="esportes">Esportes</button>
+                </div>
+            </div>
+            
+            <div class="filtro-busca">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Buscar no catálogo...">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Grid de Conteúdo -->
+    <section class="catalogo-grid-section">
+        <div class="catalogo-grid" id="catalogoGrid">
+            <!-- Conteúdo será carregado via JavaScript -->
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <div id="footer-container"></div>
+
+    <script>
+        // Dados do catálogo
+        const catalogoDados = [
+            {
+                id: 1,
+                title: "NBA All-Star Halftime Show: Louise",
+                category: "esportes",
+                image: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhX_x5vkq65cDMXsp5-Mwdf9CvReUI9cKiJOEcuZplLmQktIVP2a-of9cUxrjz6H-mmlZjGx9Il9OhZRG4UtmdgnhpVv-opRoT9rXWTQcKOtdD45njyKSZAFHJjzFKixuFylSOIz12UbU-B6xdmQjcNzKrJmERnm9hsdiZSpmzsmUxt4fIdyRtBx38LYyJw/s400/alltst.png",
+                description: "Show exclusivo no intervalo do NBA All-Star Game",
+                year: "2024",
+                rating: "4.8"
+            },
+            {
+                id: 2,
+                title: "Lady Gaga: Apple Music Fenty Bowl",
+                category: "musica",
+                image: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhX9P2j2MjIjIzkO-yNB3HtENFWk2dp2DE_ripgV5okgFZcc5Al5czn3H61sGZfouOj6Lv0nV7nxMCbIRjz-Ye93NsOBsRrCgmOy10rQj7JjsIY64aLwAGw4skd-kTR9hlHYJzJzmofcav_ww9nlRWHwOjWhm51nWOPV4X4Jd6Vd_xQCO8H5GGVBxKrjp_P/s400/poster.png",
+                description: "Performance exclusiva do Apple Music Fenty Bowl",
+                year: "2023",
+                rating: "4.9"
+            },
+            {
+                id: 3,
+                title: "Ted Lasso",
+                category: "series",
+                image: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600&q=80",
+                description: "Comédia sobre um treinador de futebol americano",
+                year: "2020",
+                rating: "4.7"
+            },
+            {
+                id: 4,
+                title: "The Morning Show",
+                category: "series",
+                image: "https://images.unsplash.com/photo-1598899134739-24c46f58b8c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600&q=80",
+                description: "Drama nos bastidores de um programa matinal",
+                year: "2019",
+                rating: "4.6"
+            },
+            {
+                id: 5,
+                title: "Greyhound",
+                category: "filmes",
+                image: "https://images.unsplash.com/photo-1535223289827-42f1e9919769?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600&q=80",
+                description: "Filme de guerra da Segunda Guerra Mundial",
+                year: "2020",
+                rating: "4.5"
+            },
+            {
+                id: 6,
+                title: "The Elephant Queen",
+                category: "documentarios",
+                image: "https://images.unsplash.com/photo-1519068737630-e5db30e12e42?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600&q=80",
+                description: "Documentário sobre a vida dos elefantes",
+                year: "2019",
+                rating: "4.8"
+            },
+            {
+                id: 7,
+                title: "See",
+                category: "series",
+                image: "https://images.unsplash.com/photo-1531259683007-016a7b628fc3?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600&q=80",
+                description: "Série de ficção científica em um mundo pós-apocalíptico",
+                year: "2019",
+                rating: "4.4"
+            },
+            {
+                id: 8,
+                title: "Wolfwalkers",
+                category: "filmes",
+                image: "https://images.unsplash.com/photo-1574267432553-4b4628081c31?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600&q=80",
+                description: "Animação premiada sobre lobos e magia",
+                year: "2020",
+                rating: "4.9"
+            }
+        ];
+
+        // Carregar componentes
+        document.addEventListener('DOMContentLoaded', function() {
+            // Carregar Header
+            fetch('components/Header.html')
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById('header-container').innerHTML = data;
+                    atualizarNavegacao();
+                });
+            
+            // Carregar Footer
+            fetch('components/Footer.html')
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById('footer-container').innerHTML = data;
+                });
+            
+            // Inicializar catálogo
+            inicializarCatalogo();
+        });
+
+        function inicializarCatalogo() {
+            const grid = document.getElementById('catalogoGrid');
+            grid.innerHTML = '';
+            
+            catalogoDados.forEach(item => {
+                const itemElement = document.createElement('div');
+                itemElement.className = 'catalogo-item';
+                itemElement.dataset.category = item.category;
+                
+                itemElement.innerHTML = `
+                    <div class="catalogo-item-image">
+                        <img src="${item.image}" alt="${item.title}">
+                        <div class="item-overlay">
+                            <button class="play-btn" onclick="playItem(${item.id})">
+                                <i class="fas fa-play"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="catalogo-item-info">
+                        <h3>${item.title}</h3>
+                        <p class="item-description">${item.description}</p>
+                        <div class="item-meta">
+                            <span class="item-year">${item.year}</span>
+                            <span class="item-rating">
+                                <i class="fas fa-star"></i> ${item.rating}
+                            </span>
+                        </div>
+                    </div>
+                `;
+                
+                grid.appendChild(itemElement);
+            });
+            
+            // Configurar filtros
+            configurarFiltros();
+        }
+
+        function configurarFiltros() {
+            const categoriaBtns = document.querySelectorAll('.categoria-btn');
+            const searchInput = document.getElementById('searchInput');
+            
+            categoriaBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    categoriaBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    filtrarCatalogo();
+                });
+            });
+            
+            searchInput.addEventListener('input', filtrarCatalogo);
+        }
+
+        function filtrarCatalogo() {
+            const categoriaAtiva = document.querySelector('.categoria-btn.active').dataset.categoria;
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            
+            document.querySelectorAll('.catalogo-item').forEach(item => {
+                const category = item.dataset.category;
+                const title = item.querySelector('h3').textContent.toLowerCase();
+                const description = item.querySelector('.item-description').textContent.toLowerCase();
+                
+                const categoriaMatch = categoriaAtiva === 'todos' || category === categoriaAtiva;
+                const buscaMatch = !searchTerm || title.includes(searchTerm) || description.includes(searchTerm);
+                
+                item.style.display = categoriaMatch && buscaMatch ? 'block' : 'none';
+            });
+        }
+
+        function playItem(id) {
+            if (id === 1) {
+                window.location.href = 'nba-all-star-louise.html';
+            } else if (id === 2) {
+                alert('Lady Gaga: Apple Music Fenty Bowl - Conteúdo exclusivo Apple TV+');
+            } else {
+                alert(`Reproduzindo item ${id}`);
+            }
+        }
+
+        function atualizarNavegacao() {
+            document.querySelectorAll('.apple-nav a').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === 'catalogo.html') {
+                    link.classList.add('active');
+                }
+            });
+        }
+    </script>
+</body>
+</html>

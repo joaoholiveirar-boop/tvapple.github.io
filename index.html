@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CBS+ | Apple TV</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <!-- Popup de Aviso -->
+    <div class="popup-overlay" id="cbsPopup">
+        <div class="popup-content">
+            <div class="popup-icon">
+                <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <h2 class="popup-title">Direitos de Transmissão</h2>
+            <p class="popup-message">
+                A CBS não possui os direitos de transmissão do Lady Gaga Apple Music Fenty Bowl.<br><br>
+                Este conteúdo está disponível exclusivamente no Apple TV+.
+            </p>
+            <button class="popup-button" onclick="fecharPopup()">Entendi</button>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <div id="header-container"></div>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-star"></i>
+                <span>EXCLUSIVO APPLE TV+</span>
+            </div>
+            
+            <h1 class="hero-title">NBA All-Star Halftime Show Louise</h1>
+            
+            <p class="hero-description">O espetáculo mais esperado do ano! Assista à performance inédita de Louise no intervalo do NBA All-Star Game, com produção cinematográfica premium da Apple TV+.</p>
+            
+            <div class="hero-actions">
+                <button class="btn-primary" onclick="irParaNbaLouise()">
+                    <i class="fas fa-play"></i>
+                    Assistir Agora
+                </button>
+                <button class="btn-secondary" onclick="maisInfoLouise()">
+                    <i class="fas fa-info-circle"></i>
+                    Mais Informações
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Originais -->
+    <section class="originals-section" id="originais">
+        <div class="section-header">
+            <h2 class="section-title">Originais</h2>
+        </div>
+        
+        <div class="posters-grid">
+            <div class="poster-container" onclick="abrirPopupCBS()">
+                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhX9P2j2MjIjIzkO-yNB3HtENFWk2dp2DE_ripgV5okgFZcc5Al5czn3H61sGZfouOj6Lv0nV7nxMCbIRjz-Ye93NsOBsRrCgmOy10rQj7JjsIY64aLwAGw4skd-kTR9hlHYJzJzmofcav_ww9nlRWHwOjWhm51nWOPV4X4Jd6Vd_xQCO8H5GGVBxKrjp_P/s2100/poster.png" 
+                     alt="Lady Gaga Halftime Show" 
+                     class="poster-image">
+                <div class="poster-overlay">
+                    <i class="fas fa-play play-icon"></i>
+                </div>
+            </div>
+            
+            <div class="poster-container" onclick="irParaNbaLouise()">
+                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhX_x5vkq65cDMXsp5-Mwdf9CvReUI9cKiJOEcuZplLmQktIVP2a-of9cUxrjz6H-mmlZjGx9Il9OhZRG4UtmdgnhpVv-opRoT9rXWTQcKOtdD45njyKSZAFHJjzFKixuFylSOIz12UbU-B6xdmQjcNzKrJmERnm9hsdiZSpmzsmUxt4fIdyRtBx38LYyJw/s2100/alltst.png" 
+                     alt="NBA All-Star Halftime Show Louise" 
+                     class="poster-image">
+                <div class="poster-overlay">
+                    <i class="fas fa-play play-icon"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <div id="footer-container"></div>
+
+    <script>
+        // Carregar componentes
+        document.addEventListener('DOMContentLoaded', function() {
+            // Carregar Header
+            fetch('components/Header.html')
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById('header-container').innerHTML = data;
+                    // Inicializar navegação após carregar o header
+                    inicializarNavegacao();
+                });
+            
+            // Carregar Footer
+            fetch('components/Footer.html')
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById('footer-container').innerHTML = data;
+                });
+        });
+
+        // URL para redirecionamento
+        const NBA_LOUISE_URL = "nba-all-star-louise.html";
+
+        // Função para redirecionar para página NBA Louise
+        function irParaNbaLouise() {
+            window.location.href = NBA_LOUISE_URL;
+        }
+
+        // Função para mostrar popup CBS
+        function abrirPopupCBS() {
+            document.getElementById('cbsPopup').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Função para fechar popup
+        function fecharPopup() {
+            document.getElementById('cbsPopup').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Fechar popup ao clicar fora
+        document.getElementById('cbsPopup').addEventListener('click', function(e) {
+            if (e.target === this) {
+                fecharPopup();
+            }
+        });
+
+        function maisInfoLouise() {
+            alert("Louise apresenta um show exclusivo no intervalo do NBA All-Star Game, com produção cinematográfica premium da Apple TV+.");
+        }
+
+        // Inicializar navegação
+        function inicializarNavegacao() {
+            document.querySelectorAll('.apple-nav a').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Remove classe active de todos
+                    document.querySelectorAll('.apple-nav a').forEach(item => {
+                        item.classList.remove('active');
+                    });
+                    
+                    // Adiciona ao clicado
+                    this.classList.add('active');
+                    
+                    // Rolagem suave para a seção
+                    const targetId = this.getAttribute('href').substring(1);
+                    if(targetId === 'originais') {
+                        document.querySelector('.originals-section').scrollIntoView({ 
+                            behavior: 'smooth' 
+                        });
+                    }
+                });
+            });
+        }
+
+        // Efeito de hover nos posters
+        document.querySelectorAll('.poster-container').forEach(poster => {
+            poster.addEventListener('mouseenter', function() {
+                this.style.zIndex = '10';
+            });
+            
+            poster.addEventListener('mouseleave', function() {
+                this.style.zIndex = '1';
+            });
+        });
+    </script>
+</body>
+</html>

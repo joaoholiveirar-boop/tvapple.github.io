@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre | Apple TV+</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <!-- Header -->
+    <div id="header-container"></div>
+
+    <!-- Hero Sobre -->
+    <section class="sobre-hero">
+        <div class="sobre-hero-content">
+            <h1>Sobre o Apple TV+</h1>
+            <p>Conteúdo original exclusivo. Criado pelas mentes mais criativas da atualidade.</p>
+        </div>
+    </section>
+
+    <!-- Conteúdo Sobre -->
+    <section class="sobre-conteudo">
+        <div class="sobre-container">
+            <div class="sobre-info">
+                <div class="sobre-card">
+                    <div class="sobre-icon">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+                    <h3>Conteúdo Original</h3>
+                    <p>O Apple TV+ oferece uma coleção crescente de séries, filmes e documentários originais, todos criados pelos artistas e contadores de histórias mais talentosos da atualidade.</p>
+                </div>
+                
+                <div class="sobre-card">
+                    <div class="sobre-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h3>Disponível Globalmente</h3>
+                    <p>Disponível em mais de 100 países e regiões, o Apple TV+ oferece conteúdo em diversos idiomas, com legendas e dublagem para uma experiência verdadeiramente global.</p>
+                </div>
+                
+                <div class="sobre-card">
+                    <div class="sobre-icon">
+                        <i class="fas fa-film"></i>
+                    </div>
+                    <h3>Qualidade Premium</h3>
+                    <p>Todos os conteúdos são produzidos com os mais altos padrões de qualidade, incluindo suporte a 4K, HDR, Dolby Vision e Dolby Atmos.</p>
+                </div>
+                
+                <div class="sobre-card">
+                    <div class="sobre-icon">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <h3>Premiações</h3>
+                    <p>O Apple TV+ já recebeu inúmeros prêmios, incluindo Emmys, Oscars e prêmios do Sindicato dos Atores, reconhecendo a excelência de sua produção.</p>
+                </div>
+            </div>
+            
+            <div class="sobre-stats">
+                <h2>Apple TV+ em Números</h2>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number">100+</div>
+                        <div class="stat-label">Países</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">50+</div>
+                        <div class="stat-label">Séries Originais</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">30+</div>
+                        <div class="stat-label">Filmes Originais</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">250+</div>
+                        <div class="stat-label">Prêmios</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="sobre-equipe">
+                <h2>Equipe de Liderança</h2>
+                <div class="equipe-grid">
+                    <div class="equipe-member">
+                        <div class="member-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h3>Tim Cook</h3>
+                        <p>CEO da Apple</p>
+                    </div>
+                    <div class="equipe-member">
+                        <div class="member-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h3>Eddy Cue</h3>
+                        <p>VP de Serviços</p>
+                    </div>
+                    <div class="equipe-member">
+                        <div class="member-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h3>Zack Van Amburg</h3>
+                        <p>Chefe de Programação</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <div id="footer-container"></div>
+
+    <script>
+        // Carregar componentes
+        document.addEventListener('DOMContentLoaded', function() {
+            // Carregar Header
+            fetch('components/Header.html')
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById('header-container').innerHTML = data;
+                    atualizarNavegacao();
+                });
+            
+            // Carregar Footer
+            fetch('components/Footer.html')
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById('footer-container').innerHTML = data;
+                });
+        });
+
+        function atualizarNavegacao() {
+            document.querySelectorAll('.apple-nav a').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === 'sobre.html') {
+                    link.classList.add('active');
+                }
+            });
+        }
+    </script>
+</body>
+</html>
